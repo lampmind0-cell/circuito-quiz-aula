@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
+  <title>Circuito Quiz | Academia LampMind</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p>Academia LampMind</p>
+      <h1>Circuito Quiz</h1>
+    </header>
+
+    <noscript><p>Active o JavaScript para jogar.</p></noscript>
+
+    <section id="quiz">
+      <p class="estado">
+        <span id="progresso"></span>
+        <strong id="pontos"></strong>
+      </p>
+      <progress id="barra" max="10" value="0" aria-label="Perguntas respondidas"></progress>
+      <h2 id="pergunta" tabindex="-1"></h2>
+      <div id="opcoes" role="group" aria-labelledby="pergunta"></div>
+      <p id="explicacao" role="status"></p>
+      <button id="seguinte" type="button" hidden></button>
+    </section>
+
+    <section id="final" hidden>
+      <h2 id="titulo-final" tabindex="-1">Resultado final</h2>
+      <p id="resultado"></p>
+      <button id="recomecar" type="button">Recomeçar</button>
+    </section>
+
+    <footer>Exercícios teóricos. Não faça experiências com a rede eléctrica.</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

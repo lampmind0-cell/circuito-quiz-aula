@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Gerar ícones</title>
+</head>
+<body>
+  <h1>Ícones do Circuito Quiz</h1>
+  <p>Carregue em cada botão e mova os ficheiros para a pasta <code>icons</code>.</p>
+  <button type="button" data-t="192">Descarregar 192 px</button>
+  <button type="button" data-t="512">Descarregar 512 px</button>
+  <script>
+    function desenhar(t) {
+      const c = document.createElement("canvas");
+      c.width = c.height = t;
+      const x = c.getContext("2d");
+      x.scale(t / 100, t / 100);
+      x.fillStyle = "#0b2545";
+      x.fillRect(0, 0, 100, 100);
+      // pistas do circuito
+      x.strokeStyle = x.fillStyle = "#4cc9f0";
+      x.lineWidth = 3;
+      [[18,30,34,45], [18,70,34,58], [82,30,66,42], [82,70,66,55]].forEach(([a,b,d,e]) => {
+        x.beginPath(); x.moveTo(a, b); x.lineTo(d, b); x.lineTo(d, e); x.stroke();
+        x.beginPath(); x.arc(a, b, 4, 0, Math.PI * 2); x.fill();
+      });
+      // raio
+      x.fillStyle = "#ffd166";
+      x.beginPath();
+      [[55,12],[34,54],[48,54],[43,88],[68,43],[52,43],[64,12]]
+        .forEach(([a,b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b));
+      x.closePath();
+      x.fill();
+      return c.toDataURL("image/png");
+    }
+    document.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const a = document.createElement("a");
+      a.href = desenhar(Number(b.dataset.t));
+      a.download = `icon-${b.dataset.t}.png`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
